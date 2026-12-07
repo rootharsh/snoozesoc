@@ -3,335 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SnoozeSOC | Cybersecurity That Is Fast Asleep (Parody)</title>
-<meta name="description" content="SnoozeSOC is a parody security company where nothing ever gets protected. Made by Harsh R.">
+<title>SnoozeSOC | We protect you while we sleep (Parody)</title>
+<meta name="description" content="SnoozeSOC is a parody cybersecurity company where nothing ever gets protected. Made by Harsh R.">
 <meta name="author" content="Harsh R.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://harshsec.xyz">
-<meta property="og:title" content="SnoozeSOC | We protect you while we sleep"><meta property="og:description" content="A parody cybersecurity company with a sleepy analyst, a flatline dashboard and an attack simulator. Built by Harsh R.">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="canonical" href="https://harshsec.xyz/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://harshsec.xyz/">
+<meta property="og:title" content="SnoozeSOC | We protect you while we sleep (Parody)"><meta property="og:description" content="SnoozeSOC is a parody cybersecurity company where nothing ever gets protected. Made by Harsh R.">
 <meta property="og:image" content="https://harshsec.xyz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://harshsec.xyz/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>😴</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#070a24;--panel:#10143a;--line:#262c70;--ink:#f1ecdf;--mute:#a3a6d0;--amber:#ffb454;--vio:#8b7bff;--ok:#7be0a4;--bad:#ff6b6b;--mx:50%;--my:30%}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 18px/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
-canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx) var(--my),#8b7bff26,transparent 70%)}
-.w{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-.m{font-family:"JetBrains Mono",ui-monospace,monospace}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-
-/* ticker */
-.tick{position:relative;z-index:2;background:#ffb45414;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:13px;color:var(--amber);padding:8px 0}
-.tick div{display:inline-block;padding-left:100%;animation:tk 48s linear infinite}
-@keyframes tk{to{transform:translateX(-100%)}}
-
-nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
-.logo{font-weight:800;font-size:24px;letter-spacing:-.5px}
-.logo i{font-style:normal;color:var(--amber)}
-nav a{color:var(--mute);text-decoration:none;margin-left:24px;font-size:15px;transition:color .2s}
-nav a:hover{color:var(--ink)}
-
-/* hero */
-.hero{padding:50px 0 40px;text-align:center}
-.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:#10143a99;border-radius:99px;padding:7px 16px;font-size:13px;color:var(--mute);backdrop-filter:blur(6px)}
-.pill b{color:var(--amber);font-weight:700}
-h1{font-size:clamp(46px,8.5vw,104px);line-height:.95;font-weight:800;letter-spacing:-3px;margin:26px auto 0;max-width:13ch;
-background:linear-gradient(100deg,var(--ink) 20%,var(--amber) 45%,var(--vio) 60%,var(--ink) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s ease-in-out infinite}
-@keyframes sh{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-.sub{color:var(--mute);margin:26px auto 34px;max-width:52ch;font-size:20px}
-.sub b{color:var(--ink);font-weight:500}
-.btn{font:700 15px "JetBrains Mono",monospace;background:var(--amber);color:#1a1405;border:0;padding:15px 24px;border-radius:12px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 #ffb45400}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #ffb45455}
-.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn.g:hover{border-color:var(--amber)}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-
-/* dashboard */
-.stage{perspective:1200px;margin-top:64px}
-.dash{background:linear-gradient(180deg,#151a4a,#0e1236);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:left;box-shadow:0 40px 120px #000b,0 0 0 1px #ffffff08 inset;transition:transform .15s ease-out;transform-style:preserve-3d}
-.dh{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute);margin-bottom:18px;flex-wrap:wrap}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 12px var(--ok)}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.k{background:#070a2488;border:1px solid var(--line);border-radius:14px;padding:16px}
-.k small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
-.k b{font:700 32px/1.1 "JetBrains Mono",monospace;display:block;transition:color .3s}
-.k b.zz{color:var(--vio)}
-.bar{height:6px;background:var(--line);border-radius:6px;margin-top:12px;overflow:hidden}
-.bar i{display:block;height:100%;width:60%;background:var(--amber);transition:width 1s linear,background .3s}
-.ch{margin-top:14px;background:#070a2488;border:1px solid var(--line);border-radius:14px;padding:14px 16px 6px}
-.ch small{color:var(--mute);font-size:13px;display:flex;justify-content:space-between}
-canvas#ecg{width:100%;height:110px;display:block}
-.bt{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
-.log{height:132px;overflow:hidden;font-size:12px;line-height:1.75;color:var(--mute);background:#070a2488;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:in .4s ease-out}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.log em{font-style:normal;color:var(--amber)}
-.wake{background:#070a2488;border:1px dashed var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:14px;color:var(--mute)}
-.wake .btn{padding:12px 16px;font-size:14px}
-.wake span{font-size:12px}
-
-/* sections */
-section{padding:100px 0}
-.eyebrow{color:var(--amber);font-size:14px;margin-bottom:14px}
-h2{font-size:clamp(34px,5vw,58px);letter-spacing:-2px;line-height:1;max-width:16ch;margin-bottom:18px}
-.lead{color:var(--mute);max-width:56ch;margin-bottom:44px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(180deg,#10143acc,#0a0e2acc);position:relative;transition:transform .3s,border-color .3s}
-.step:hover{transform:translateY(-6px);border-color:var(--amber)}
-.step .n{font:700 13px "JetBrains Mono",monospace;color:var(--amber)}
-.step h3{font-size:24px;margin:10px 0 8px;letter-spacing:-.5px}
-.step p{color:var(--mute);font-size:16px}
-.step .ic{font-size:34px;margin-bottom:6px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.f{display:flex;gap:16px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#10143a88;transition:border-color .3s,transform .3s}
-.f:hover{border-color:var(--vio);transform:translateY(-4px)}
-.f .ic{font-size:30px;line-height:1}
-.f h3{font-size:20px;letter-spacing:-.3px}
-.f p{color:var(--mute);font-size:15.5px;margin-top:4px}
-.f .real{display:block;margin-top:8px;font-size:12px;color:var(--vio)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:center}
-.plan{border:1px solid var(--line);border-radius:22px;padding:28px;background:#10143acc}
-.plan.hot{border-color:var(--amber);padding:38px 28px;background:linear-gradient(180deg,#2a2160,#10143a);box-shadow:0 30px 80px #ffb45422}
-.plan h3{font-size:22px}
-.price{font:700 44px "JetBrains Mono",monospace;margin:10px 0 14px}
-.price small{font-size:14px;color:var(--mute);font-weight:400}
-.plan ul{list-style:none;padding:0;font-size:15.5px;color:var(--mute)}
-.plan li{padding:9px 0;border-top:1px solid var(--line)}
-.q{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.qc{border:1px solid var(--line);border-radius:22px;padding:30px;background:#10143a88}
-.qc p{font-size:23px;line-height:1.35;letter-spacing:-.5px}
-.qc footer{margin-top:16px;font-size:13px;color:var(--mute)}
-details{border-top:1px solid var(--line);padding:20px 0}
-summary{cursor:pointer;font-size:20px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--amber);font-size:26px;line-height:1;transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);margin-top:12px;max-width:62ch}
-.end{text-align:center;padding:120px 0}
-.end h2{margin:0 auto 28px;max-width:14ch}
-footer.f2{border-top:1px solid var(--line);padding:34px 0 70px;color:var(--mute);font-size:13px;position:relative;z-index:1}
-footer.f2 a{color:var(--amber)}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-/* modal / toast / cookie */
-.ov{position:fixed;inset:0;background:#030515cc;backdrop-filter:blur(8px);z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
-.ov.on{display:flex}
-.md{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;width:min(520px,100%)}
-.md h3{font-size:24px;margin-bottom:14px}
-.pb{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
-.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--vio))}
-.res{min-height:150px;font-size:14px;color:var(--mute)}
-.res div{padding:5px 0;animation:in .4s ease-out}
-.res b{color:var(--bad)}
-#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--ink);color:#0a0d2a;padding:14px 22px;border-radius:14px;opacity:0;pointer-events:none;transition:.35s;z-index:30;font-weight:500;max-width:92vw;text-align:center}
-#toast.on{opacity:1;transform:translate(-50%,0)}
-.ck{position:fixed;left:16px;bottom:16px;max-width:430px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;z-index:15;font-size:14px;box-shadow:0 20px 60px #000a}
-.ck div{margin-top:12px;display:flex;gap:8px}
-.ck .btn{padding:9px 16px;font-size:13px}
-
-.by{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:var(--mute);font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px 6px 6px;background:#10143a88;transition:border-color .2s}
-.by:hover{border-color:var(--amber)}.by b{color:var(--ink)}
-.av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--vio));color:#1a1405;display:grid;place-items:center;font-weight:700;flex:none}
-.byl{font-size:12px;font-weight:400;color:var(--mute);margin-left:6px}
-.maker{border:1px solid var(--line);border-radius:26px;padding:44px;background:linear-gradient(135deg,#1c1a5a,#10143a);display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin:20px 0 60px}
-.maker .av{width:84px;height:84px;font-size:38px}
-.maker h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px;max-width:none}
-.maker p{color:var(--mute);margin-bottom:18px;max-width:56ch}
-.lk{display:flex;gap:10px;flex-wrap:wrap}.lk a{text-decoration:none}
-.badge{position:fixed;right:16px;bottom:16px;z-index:12;font-size:12px;color:var(--ink);background:#10143af0;border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;backdrop-filter:blur(6px);transition:border-color .2s}
-.badge:hover{border-color:var(--amber)}.badge b{color:var(--amber)}
-.an-w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.anb{background:radial-gradient(circle at 50% 60%,#2a2160,#10143a);border:1px solid var(--line);border-radius:26px;padding:20px;cursor:pointer;width:100%;transition:border-color .2s}
-.anb:hover{border-color:var(--amber)}
-.anb svg{width:100%;height:auto;display:block}
-#hd{transform-origin:185px 112px;animation:nod 4.5s ease-in-out infinite}
-@keyframes nod{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(11deg) translateY(3px)}}
-.jolt #hd{animation:jolt .5s ease-out}
-@keyframes jolt{0%{transform:rotate(11deg)}35%{transform:rotate(-8deg) translateY(-8px)}100%{transform:rotate(0)}}
-.zq text{fill:#8b7bff;font:700 20px "JetBrains Mono",monospace;opacity:0;animation:zq 3.6s infinite}
-.zq text:nth-child(2){animation-delay:.8s}.zq text:nth-child(3){animation-delay:1.6s}
-@keyframes zq{0%{opacity:0;transform:translate(0,8px)}30%{opacity:.9}100%{opacity:0;transform:translate(14px,-22px)}}
-.jolt .zq{display:none}
-#bub{opacity:0;transition:opacity .2s}
-.stat{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px}.stat b{color:var(--ink);font-family:"JetBrains Mono",monospace}
-.alert{position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 140px #ff6b6b77;opacity:0;transition:opacity .3s}
-body.attack .alert{opacity:1;animation:bl .7s infinite}
-body.attack .dash{border-color:var(--bad);box-shadow:0 40px 120px #ff6b6b44}
-body.attack .dot{background:var(--bad);box-shadow:0 0 14px var(--bad)}
-body.attack .log em{color:var(--bad)}
-@keyframes bl{50%{opacity:.35}}
-@media(max-width:860px){.maker{grid-template-columns:1fr;padding:28px}.an-w{grid-template-columns:1fr}.badge,.byl{display:none}}
-@media(max-width:860px){.g3,.steps,.feat,.plans,.q,.bt{grid-template-columns:1fr}.plan.hot{padding:28px}nav a{display:none}nav a:last-child{display:inline}h1{letter-spacing:-2px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=6594af16">
 </head>
 <body>
-<canvas id="sky"></canvas><div class="glow"></div><div class="alert"></div>
+<div class="ann"><a href="/blog.html#series-z">🎉 SnoozeSOC raises $0 in Series Z funding<span>Read the announcement →</span></a></div>
+<header class="nav"><div class="w nav-in">
+<a class="brand" href="/"><span class="mk"><svg viewBox="0 0 24 24" fill="#fff"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>SnoozeSOC</a>
+<nav class="links" aria-label="Main"><a href="/">Product</a><a href="/status.html">Status</a><a href="/blog.html">Blog</a><a href="/careers.html">Careers</a><a href="https://harshsec.in">Real site ↗</a></nav>
+<div class="nav-cta"><a class="btn sec sm" href="/login.html">Log in</a><button class="btn pri sm" data-scan>Get started</button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<div class="alarm"></div>
 
-<div class="tick m"><div>BREAKING: Nothing happened today &nbsp;•&nbsp; Hackers reportedly "too busy" to attack our clients &nbsp;•&nbsp; Analyst hits snooze for the 4th time &nbsp;•&nbsp; Firewall replaced by a polite sign saying "Please don't" &nbsp;•&nbsp; Password "admin123" declared "pretty solid" &nbsp;•&nbsp; SnoozeSOC stock steady at ₹0 &nbsp;•&nbsp;</div></div>
-
-<div class="w">
-<nav><div class="logo">Snooze<i>SOC</i><span class="m byl">by Harsh R.</span></div><div><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://harshsec.in">Real site →</a></div></nav>
-
-<header class="hero">
-<span class="pill m"><b>PARODY</b> a fake security company, for laughs</span>
-<h1>We protect you while we sleep.</h1>
-<p class="sub">SnoozeSOC is a <b>pretend cybersecurity company</b> where one tired analyst watches your network. <b>The joke:</b> real security teams run 24/7. Ours runs whenever he wakes up.</p>
-<div class="cta"><button class="btn" id="scan">Run a free scan</button><button class="btn g" id="demo">Book a demo</button></div>
-<a class="by m" href="https://harshsec.in"><span class="av">H</span><span>Built by <b>Harsh R.</b> &nbsp;cybersecurity student &amp; guitarist</span></a>
-
-<div class="stage"><div class="dash" id="dash">
-<div class="dh m"><span><span class="dot"></span><span id="dt">LIVE DASHBOARD &nbsp;(everything is fine, probably)</span></span><span id="clk"></span></div>
-<div class="g3">
-<div class="k"><small>Threats blocked</small><b id="tb">0</b></div>
-<div class="k"><small>Analyst status</small><b id="st" class="zz">Zzz...</b></div>
-<div class="k"><small>Coffee left</small><b id="cf">60%</b><div class="bar"><i id="cb"></i></div></div>
-</div>
-<div class="ch"><small class="m"><span>Attack activity (last 60 sec)</span><span id="cm">flat = good</span></small><canvas id="ecg"></canvas></div>
-<div class="bt">
-<div class="log m" id="log"></div>
-<div class="wake"><b style="color:var(--ink);font-size:16px">Something wrong?</b><button class="btn" id="wake">Wake the analyst</button><button class="btn g" id="atk">Simulate attack</button><span class="m" id="wk">Times snoozed today: 0</span></div>
-</div>
-</div></div>
-</header>
-
-<section id="analyst"><div class="an-w">
-<button class="anb rv" id="anb" aria-label="Click to wake the analyst"><svg viewBox="0 0 360 250" role="img" aria-label="A sleepy analyst at a desk">
-<rect x="30" y="188" width="300" height="14" rx="7" fill="#262c70"/><rect x="60" y="202" width="10" height="46" fill="#1b2060"/><rect x="290" y="202" width="10" height="46" fill="#1b2060"/>
-<path d="M120 180q6-68 65-74 59 6 65 74z" fill="#8b7bff"/>
-<g id="hd"><circle cx="185" cy="80" r="30" fill="#d9a577"/><path d="M155 76q4-34 32-32 26 0 28 30-14-14-30-14-16 0-30 16z" fill="#1d1a3a"/><path d="M170 82q6 6 12 0M190 82q6 6 12 0" stroke="#2b1b12" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="186" cy="98" rx="5" ry="4" fill="#6b3a2a"/></g>
-<rect x="132" y="120" width="106" height="58" rx="6" fill="#0b0f35" stroke="#262c70" stroke-width="3"/><polyline points="142,150 228,150" stroke="#7be0a4" stroke-width="2.5" fill="none"/><rect x="116" y="178" width="138" height="10" rx="5" fill="#1b2060"/>
-<rect x="272" y="160" width="26" height="28" rx="5" fill="#ffb454"/><path d="M298 168q14 2 0 16" stroke="#ffb454" stroke-width="4" fill="none"/>
-<g class="zq"><text x="222" y="62">z</text><text x="236" y="46">Z</text><text x="252" y="28">Z</text></g>
-<g id="bub"><rect x="214" y="6" width="130" height="34" rx="12" fill="#f1ecdf"/><text x="226" y="28" font-size="14" font-family="JetBrains Mono,monospace" fill="#0a0d2a" font-weight="700">I'm up! I'm up!</text></g>
-</svg></button>
-<div class="rv"><div class="eyebrow m">The team</div><h2>Meet your analyst.</h2><p class="lead" style="margin-bottom:22px">He is our entire security department. Click him to see what happens when you wake him up.</p>
-<div class="stat"><span>Hours slept on shift</span><b>7.5</b></div><div class="stat"><span>Alerts read</span><b>0</b></div><div class="stat"><span>Coffee cups today</span><b>7</b></div><div class="stat"><span>Average reply time</span><b>∞</b></div></div>
+<main>
+<div class="blobs"><i></i><i></i><i></i></div><div class="gridbg"></div>
+<section class="hero" style="padding-top:74px"><div class="w">
+<a class="chip rv" href="/status.html"><b>LIVE</b>All systems asleep · View status →</a>
+<h1 class="rv">We protect you while we <span class="grad">sleep.</span></h1>
+<p class="lead rv">SnoozeSOC is the <b>AI-powered, cloud-native, zero-effort</b> security operations center for businesses that want to feel safe without the hassle of being safe. <b>(It's a parody.)</b></p>
+<div class="cta rv"><button class="btn gr" data-scan>Run a free scan <span class="ar">→</span></button><button class="btn sec" data-toast="Demo booked for 3:00 AM. Nobody will attend, including us.">Book a demo</button></div>
+<p class="fine rv">No credit card required. No security provided. · Current response time: <b class="m" id="irt">00:00:00</b> and counting</p>
 </div></section>
 
-<section id="how">
-<div class="rv"><div class="eyebrow m">How it works</div><h2>Three simple steps. Zero results.</h2><p class="lead">Here is everything a "SnoozeSOC customer" gets. Spoiler: it is not much.</p></div>
-<div class="steps">
-<div class="step rv"><div class="ic">📝</div><span class="n m">STEP 1</span><h3>You sign up</h3><p>Hand over your company name, your network details, and your trust. We accept all three.</p></div>
-<div class="step rv"><div class="ic">😴</div><span class="n m">STEP 2</span><h3>We "monitor"</h3><p>Our analyst keeps a dashboard open in one browser tab. The tab is also playing music.</p></div>
-<div class="step rv"><div class="ic">🎉</div><span class="n m">STEP 3</span><h3>Nothing happens</h3><p>No alerts, no reports, no updates. We call this "a clean record."</p></div>
-</div>
-</section>
+<div class="trust rv"><div class="w"><p>Trusted by 0 companies, formerly including</p>
+<div class="logos"><span><i></i>Breachly</span><span><i></i>LeakCorp</span><span><i></i>Oopsify</span><span><i></i>NullBank</span><span><i></i>Pwnd&amp;Co</span><span><i></i>Ransomly</span></div></div></div>
 
-<section>
-<div class="rv"><div class="eyebrow m">Features</div><h2>Fancy words. Silly meaning.</h2><p class="lead">Real security products love buzzwords. Here is what ours really mean.</p></div>
-<div class="feat">
-<div class="f rv"><div class="ic">🤖</div><div><h3>AI-powered detection</h3><p>Our AI, Intern-1, reads every alert and replies "looks fine."</p><span class="real m">Real SOCs: ML models + human review</span></div></div>
-<div class="f rv"><div class="ic">🔒</div><div><h3>Zero-trust security</h3><p>We trust nobody, including our own firewall. We ask requests nicely to go away.</p><span class="real m">Real zero-trust: verify every access request</span></div></div>
-<div class="f rv"><div class="ic">🌐</div><div><h3>Threat intelligence</h3><p>Our feed comes from group chats and one Reddit guy who is always sure.</p><span class="real m">Real intel: curated feeds and research</span></div></div>
-<div class="f rv"><div class="ic">🚨</div><div><h3>Incident response</h3><p>If something breaks, we respond within 3 to 5 business weeks.</p><span class="real m">Real IR: minutes to hours, with a playbook</span></div></div>
+<div class="w"><div class="shot rv"><div class="frame" id="frame">
+<div class="fbar"><i></i><i></i><i></i><span class="url m">app.snoozesoc.com/dashboard</span></div>
+<div class="dash">
+<aside class="side"><a class="on" href="#" data-toast="You are already here. Unlike our analyst."><i></i>Overview</a><a href="#" data-toast="Alerts: 4,021 unread. All marked as read."><i></i>Alerts</a><a href="#" data-toast="Reports are generated yearly. Last one: never."><i></i>Reports</a><a href="#" data-toast="Settings are locked. The analyst has the key. He is asleep on it."><i></i>Settings</a><div class="zz m">Analyst on shift:<br><b style="color:var(--p)">asleep since 23:04</b></div></aside>
+<div class="main">
+<div class="mh"><h3>Security overview</h3><span class="live m"><span class="pulse"></span><span id="dt">All systems normal (probably)</span> · <span id="clk"></span></span></div>
+<div class="kpis">
+<div class="kpi"><small>Threats blocked</small><b>0</b><span class="delta dn">↓ 0% vs last month</span></div>
+<div class="kpi"><small>Analyst status</small><b id="st" style="color:var(--p2)">Zzz…</b><span class="delta up">↑ well rested</span></div>
+<div class="kpi"><small>Coffee left</small><b id="cf">62%</b><div class="bar"><i id="cb" style="width:62%"></i></div></div>
+<div class="kpi"><small>Will to live</small><b id="wl" style="color:var(--bad)">12%</b><div class="bar"><i id="wb" style="width:12%"></i></div></div>
 </div>
-</section>
+<div class="chart"><small class="m"><span>Attack activity (last 60 sec)</span><span id="cm">flat = good</span></small><canvas id="ecg"></canvas></div>
+<div class="row2"><div class="log m" id="log"></div>
+<div class="act"><b>Something wrong?</b><button class="btn pri sm" id="wake">Wake the analyst</button><button class="btn sec sm" id="atk">Simulate an attack</button><span class="m" id="wk">Times snoozed today: 0</span></div></div>
+</div></div></div></div></div>
+</main>
 
-<section id="pricing">
-<div class="rv"><div class="eyebrow m">Pricing</div><h2>Honest pricing.</h2><p class="lead">You pay nothing. You get nothing. Everyone is happy.</p></div>
+<section><div class="w">
+<div class="metrics">
+<div class="metric rv"><b class="grad">99.9%</b><span>Downtime</span><small>industry-leading</small></div>
+<div class="metric rv"><b>0</b><span>Threats blocked, ever</span><small>independently unverified</small></div>
+<div class="metric rv"><b>∞</b><span>Mean time to respond</span><small>and counting</small></div>
+<div class="metric rv"><b>4</b><span>Coffees per hour</span><small>still asleep</small></div>
+</div></div></section>
+
+<section id="features" class="alt"><div class="w">
+<div class="sh rv"><span class="eyebrow">Features</span><h2>Everything you need to <span class="grad">feel</span> secure.</h2><p>Real security products love buzzwords. Here is what ours mean, and what the real thing actually is.</p></div>
+<div class="bento">
+<div class="card c3 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-8a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div><h3>AI-powered detection</h3><p>Our AI model, Intern-1, reads every alert and replies "looks fine 👍" in under 200ms.</p><span class="real">Real SOCs → ML models plus human review</span></div>
+<div class="card c3 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Zero-trust architecture</h3><p>We trust nobody, including our own firewall. We ask attackers to leave, very politely.</p><span class="real">Real zero trust → verify every access request</span></div>
+<div class="card c2 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Threat intelligence</h3><p>Two group chats and one Reddit guy who is always very sure.</p><span class="real">Real intel → curated feeds and research</span></div>
+<div class="card c2 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Incident response</h3><p>We respond within 3 to 5 business weeks. Thoughts and prayers included.</p><span class="real">Real IR → minutes to hours, with a playbook</span></div>
+<div class="card c2 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 5-6"/></svg></div><h3>Executive reporting</h3><p>A monthly PDF with a nice chart. The chart is a flat line. Executives love it.</p><span class="real">Real reports → what happened and what changed</span></div>
+</div></div></section>
+
+<section id="cam"><div class="w"><div class="cam-w">
+<button class="cam rv" id="cam" aria-label="Analyst camera. Click to wake the analyst">
+<span class="osd tl">CAM 03 · SOC FLOOR</span><span class="osd tr"><span class="rec"></span>REC</span>
+<span class="osd bl" id="camt">03:47:12 AM</span><span class="osd br"><span class="snore"><i></i><i></i><i></i><i></i><i></i></span></span>
+<svg viewBox="0 0 360 250" role="img" aria-label="A sleeping analyst slumped at his desk">
+<rect width="360" height="250" fill="#0b130e"/>
+<rect x="30" y="188" width="300" height="14" rx="7" fill="#2a3a30"/><rect x="60" y="202" width="10" height="46" fill="#1d2a22"/><rect x="290" y="202" width="10" height="46" fill="#1d2a22"/>
+<path d="M120 180q6-68 65-74 59 6 65 74z" fill="#4c6a57"/>
+<g id="hd"><circle cx="185" cy="80" r="30" fill="#9fbfa8"/><path d="M155 76q4-34 32-32 26 0 28 30-14-14-30-14-16 0-30 16z" fill="#1b261f"/><path d="M170 82q6 6 12 0M190 82q6 6 12 0" stroke="#1b261f" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="186" cy="98" rx="5" ry="4" fill="#3d5546"/></g>
+<rect x="132" y="120" width="106" height="58" rx="6" fill="#06100a" stroke="#2a3a30" stroke-width="3"/><polyline points="142,150 228,150" stroke="#b6ffd5" stroke-width="2.5" fill="none"/><rect x="116" y="178" width="138" height="10" rx="5" fill="#1d2a22"/>
+<rect x="272" y="160" width="26" height="28" rx="5" fill="#7d9c88"/><path d="M298 168q14 2 0 16" stroke="#7d9c88" stroke-width="4" fill="none"/>
+<rect x="64" y="162" width="40" height="26" rx="3" fill="#2a3a30"/><text x="84" y="177" text-anchor="middle" font-size="7" font-family="JetBrains Mono,monospace" fill="#9fbfa8">DO NOT</text><text x="84" y="185" text-anchor="middle" font-size="7" font-family="JetBrains Mono,monospace" fill="#9fbfa8">DISTURB</text>
+<g class="zq" fill="#d6ffe7"><text x="222" y="62">z</text><text x="236" y="46">Z</text><text x="252" y="28">Z</text></g>
+<g id="bub"><rect x="206" y="6" width="142" height="34" rx="12" fill="#e8fff1"/><text x="218" y="28" font-size="13" font-family="JetBrains Mono,monospace" fill="#06100a" font-weight="700" id="bubt">I'm up! I'm up!</text></g>
+</svg></button>
+<div class="rv"><span class="eyebrow">Our team</span><h2>Meet your <span class="grad">entire</span> security department.</h2><p style="color:var(--mute);margin:16px 0 24px">A live feed of our analyst, guarding your data with his whole heart and roughly none of his brain. Click the camera to wake him up.</p>
+<div class="stat"><span>Sleep stage</span><b id="rem">REM cycle 4</b></div><div class="stat"><span>Hours slept on shift</span><b>7.5</b></div><div class="stat"><span>Alerts read</span><b>0</b></div><div class="stat"><span>Times he said "I'm on it"</span><b>312</b></div><div class="stat"><span>Times he was on it</span><b>0</b></div></div>
+</div></div></section>
+
+<section class="alt"><div class="w">
+<div class="sh rv"><span class="eyebrow">Compare</span><h2>How we stack up.</h2><p>We ran an honest comparison. It went about as well as you'd expect.</p></div>
+<div class="cmp rv"><table>
+<thead><tr><th></th><th class="us">SnoozeSOC</th><th>A real SOC</th><th>Doing nothing</th></tr></thead>
+<tbody>
+<tr><td>24/7 monitoring</td><td class="us"><span class="n">✕</span></td><td><span class="y">✓</span></td><td><span class="n">✕</span></td></tr>
+<tr><td>Responds to incidents</td><td class="us"><span class="n">✕</span></td><td><span class="y">✓</span></td><td><span class="n">✕</span></td></tr>
+<tr><td>Knows what a firewall is</td><td class="us">Heard of it</td><td><span class="y">✓</span></td><td><span class="n">✕</span></td></tr>
+<tr><td>Fancy dashboard</td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="n">✕</span></td></tr>
+<tr><td>Will tell you everything is fine</td><td class="us"><span class="y">✓</span></td><td>Only if true</td><td><span class="y">✓</span></td></tr>
+<tr><td>Price</td><td class="us">₹0</td><td>Worth it</td><td>₹0</td></tr>
+</tbody></table></div>
+<p class="fine rv" style="text-align:center;margin-top:18px">Our lawyers asked us to point out that SnoozeSOC and "Doing nothing" are not legally the same product.</p>
+</div></section>
+
+<section id="roi"><div class="w">
+<div class="sh rv"><span class="eyebrow">Breach calculator</span><h2>See how much you'll <span class="grad">lose.</span></h2><p>Our patented calculator estimates your expected losses with SnoozeSOC. Move the sliders. It doesn't help.</p></div>
+<div class="roi rv">
+<div class="roi-in">
+<div class="fld"><label>Number of employees <b id="roi-emp-v">50</b></label><input type="range" id="roi-emp" min="1" max="1000" value="50"></div>
+<div class="fld"><label>Value of your data <b id="roi-data-v">₹50,00,000</b></label><input type="range" id="roi-data" min="1" max="500" value="50"></div>
+<div class="fld"><label>How much you trust us <b id="roi-hope-v">70%</b></label><input type="range" id="roi-hope" min="0" max="100" value="70"></div>
+<p class="fine">This calculator runs entirely in your browser. Like everything here, it sends nothing anywhere.</p>
+</div>
+<div class="roi-out"><small>Expected loss with SnoozeSOC</small><div class="big" id="roi-loss">₹50,00,000</div><p id="roi-msg">With SnoozeSOC, you can expect to lose all of it, but calmly.</p>
+<div class="mini"><div>Time until we notice<b id="roi-time">364 days</b></div><div>Passwords leaked<b id="roi-pass">200</b></div></div></div>
+</div></div></section>
+
+<section id="pricing" class="alt"><div class="w">
+<div class="sh rv"><span class="eyebrow">Pricing</span><h2>Simple pricing. <span class="grad">Simpler</span> service.</h2><p>Pick the level of sleep that's right for your business.</p>
+<div class="toggle" id="bill"><button class="on" data-b="mo">Monthly</button><button data-b="yr">Yearly <span>save 0%</span></button></div></div>
 <div class="plans">
-<div class="plan rv"><h3>Hobby</h3><div class="price">₹0<small> /month</small></div><ul><li>Monitoring when we remember</li><li>One email alert, maybe</li><li>Support from our cat</li></ul></div>
-<div class="plan hot rv"><h3>Business</h3><div class="price">₹0<small> /month*</small></div><ul><li>Everything in Hobby</li><li>A dedicated analyst (he naps)</li><li>Priority ignoring</li><li>*Terms: we are not a company</li></ul></div>
-<div class="plan rv"><h3>Enterprise</h3><div class="price">Call us</div><ul><li>We will not pick up</li><li>Custom compliance PDFs</li><li>Free chai at the demo</li></ul></div>
-</div>
-</section>
+<div class="plan rv"><h3>Nap</h3><p class="tl">For small businesses with big hopes.</p><div class="price">₹0<small> /month</small></div><p class="note">Billed ₹0 monthly. Cancel anytime, we won't notice.</p><ul><li>Monitoring when we remember</li><li>We find out about breaches when you do</li><li>Support from our cat</li><li class="x">Actual security</li></ul><button class="btn sec" data-plan="nap">Start napping</button></div>
+<div class="plan hot rv"><span class="badge">Most snoozed</span><h3>Siesta</h3><p class="tl">For companies that want to feel safe.</p><div class="price">₹0<small> /month</small></div><p class="note">Billed ₹0 monthly. Cancel anytime, we won't notice.</p><ul><li>Everything in Nap</li><li>A dedicated analyst (asleep)</li><li>Priority ignoring</li><li>Thoughts and prayers after every breach</li></ul><button class="btn gr" data-plan="siesta">Get Siesta</button></div>
+<div class="plan rv"><h3>Coma</h3><p class="tl">For enterprises with a legal team.</p><div class="price">Call us</div><p class="note">We will not pick up.</p><ul><li>Everything in Siesta</li><li>Our lawyers will be awake</li><li>Custom compliance PDFs nobody reads</li><li>Free chai at the demo</li></ul><button class="btn sec" data-plan="coma">Contact sales</button></div>
+</div></div></section>
 
-<section>
-<div class="q">
-<div class="qc rv"><p>"Since switching to SnoozeSOC we have had exactly zero breaches. We would not know otherwise."</p><footer class="m">A totally real CISO (fake name pending)</footer></div>
-<div class="qc rv"><p>"I asked for a pentest report and got a very supportive voice note."</p><footer class="m">Anonymous, obviously</footer></div>
-</div>
-</section>
+<section><div class="w">
+<div class="sh rv"><span class="eyebrow">Customers</span><h2>Loved by people who <span class="grad">no longer</span> work there.</h2></div>
+<div class="wall">
+<div class="tst rv"><div class="st">★★★★★</div><p>"Since switching to SnoozeSOC we've had zero breaches. That we know of. We would not know."</p><div class="who"><span class="av" style="background:#8B5CF6">AK</span><div><b>A totally real CISO</b><span>Former CISO, Breachly</span></div></div></div>
+<div class="tst rv"><div class="st">★★★★★</div><p>"They didn't stop the attack, but the incident report had beautiful fonts."</p><div class="who"><span class="av" style="background:#EC4899">RM</span><div><b>Former CEO</b><span>A company that no longer exists</span></div></div></div>
+<div class="tst rv"><div class="st">★☆☆☆☆</div><p>"I asked for a pentest report and got a very supportive voice note."</p><div class="who"><span class="av" style="background:#38BDF8">??</span><div><b>Anonymous</b><span>Obviously</span></div></div></div>
+<div class="tst rv"><div class="st">★★★★★</div><p>"Best SOC I've ever attacked. Ten out of ten. Very relaxing."</p><div class="who"><span class="av" style="background:#15142B">h4</span><div><b>A hacker, apparently</b><span>Repeat customer</span></div></div></div>
+<div class="tst rv"><div class="st">★★★★☆</div><p>"Our data is now backed up in several countries. Not by us, but still."</p><div class="who"><span class="av" style="background:#10B981">IT</span><div><b>IT guy</b><span>Currently updating his CV</span></div></div></div>
+<div class="tst rv"><div class="st">★★★★★</div><p>"The analyst said 'I'm on it' and then he was literally on it. Asleep on the keyboard."</p><div class="who"><span class="av" style="background:#F59E0B">NS</span><div><b>Night shift manager</b><span>Also asleep, to be fair</span></div></div></div>
+</div></div></section>
 
-<section id="faq">
-<div class="rv"><div class="eyebrow m">FAQ</div><h2>Questions nobody asked.</h2></div>
-<div class="rv">
-<details><summary>Is this a real security company?</summary><p>No. SnoozeSOC is a parody made for fun. Please do not give it any real data, passwords, or network access.</p></details>
-<details><summary>So what is the actual joke?</summary><p>Real Security Operations Centers (SOCs) watch for attacks around the clock. This one is "always monitoring" but mostly asleep. It mocks over-hyped security marketing.</p></details>
+<section id="faq" class="alt"><div class="w">
+<div class="sh rv"><span class="eyebrow">FAQ</span><h2>Questions nobody <span class="grad">asked.</span></h2></div>
+<div class="faq rv">
+<details><summary>Is this a real security company?</summary><p>No. SnoozeSOC is a parody made for fun. Please don't give it any real data, passwords or network access. Honestly, don't give those to any website that asks like this.</p></details>
+<details><summary>So what is the actual joke?</summary><p>Real Security Operations Centers (SOCs) watch for attacks around the clock, with people and tools working in shifts. This one says it's "always monitoring" but is mostly asleep. It pokes fun at over-hyped security marketing.</p></details>
+<details><summary>Do you have an SLA?</summary><p>Yes, a Sleep Level Agreement. We guarantee our analyst at least 8 hours a night. Your uptime is your problem.</p></details>
 <details><summary>What happens during a breach?</summary><p>Step 1: stay calm. Step 2: wake the analyst. Step 3: he hits snooze. Go back to step 1.</p></details>
-<details><summary>Who made this?</summary><p>Harsh R., a cybersecurity student. See the real work at <a href="https://harshsec.in" style="color:var(--amber)">harshsec.in</a>.</p></details>
+<details><summary>Are you hiring?</summary><p>Always. See <a href="/careers.html" style="color:var(--p)">Careers</a>. Experience with sleeping is required.</p></details>
+<details><summary>Who made this?</summary><p>Harsh R., a cybersecurity student who finds this funny because real security is the opposite. See his actual work at <a href="https://harshsec.in" style="color:var(--p)">harshsec.in</a>.</p></details>
+</div></div></section>
+
+<section style="padding-bottom:110px"><div class="w"><div class="final rv">
+<h2>Sleep well. <span class="grad">We will.</span></h2>
+<p>Your data is in the safest place possible: someone else's hands.</p>
+<div class="cta"><button class="btn gr" data-scan>Run a free scan <span class="ar">→</span></button><a class="btn sec" href="https://harshsec.in">See the real portfolio</a></div>
+</div></div></section>
+
+<footer class="ft"><div class="w">
+<div class="ft-grid">
+<div><a class="brand" href="/"><span class="mk"><svg viewBox="0 0 24 24" fill="#fff"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>SnoozeSOC</a><p>Enterprise-grade security. Consumer-grade effort. Protecting you while we sleep since whenever we woke up.</p>
+<div class="certs"><span>SOC 2 Type Zzz</span><span>ISO 2700-zzz</span><span>GDPR (Generally Don't Protect Records)</span></div></div>
+<div><h4>Product</h4><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/#roi">Breach calculator</a><a href="/status.html">Status</a></div>
+<div><h4>Company</h4><a href="/careers.html">Careers</a><a href="/blog.html">Blog</a><a href="/login.html">Customer portal</a><a href="#" data-toast="Our office address is a bed. We will not share which one.">Contact</a></div>
+<div><h4>The real one</h4><a href="https://harshsec.in">harshsec.in</a><a href="https://github.com/rootharsh">GitHub</a><a href="https://instagram.com/harsh.sec">Instagram</a></div>
 </div>
-</section>
-
-<div class="end rv"><h2>Sleep well. We won't.</h2><div class="cta"><button class="btn" id="scan2">Run a free scan</button><a class="btn g" style="text-decoration:none" href="https://harshsec.in">See the real portfolio</a></div></div>
-<div class="maker rv"><span class="av">H</span><div><h2>Built by Harsh R.</h2><p>Cybersecurity student, web developer and guitarist. I build security projects, tools, and the occasional joke site like this one.</p><div class="lk"><a class="btn" href="https://harshsec.in">Portfolio</a><a class="btn g" href="https://github.com/rootharsh">GitHub</a><a class="btn g" href="https://instagram.com/harsh.sec">Instagram</a></div></div></div>
-</div>
-
-<footer class="f2"><div class="w">© 2026 SnoozeSOC (not a real company). Designed and built by <a href="https://harshsec.in">Harsh R.</a> A satirical parody project for fun and portfolio purposes. No security service is provided, no data is collected, and it is not affiliated with any real vendor.</div></footer>
-
-<a class="badge m" href="https://harshsec.in">Built by <b>Harsh R.</b></a>
-<div class="ov" id="ov"><div class="md"><h3 id="mt">Scanning your network...</h3><div class="pb"><i id="pi"></i></div><div class="res m" id="rs"></div><button class="btn g" id="cl" style="margin-top:12px">Close</button></div></div>
-<div class="ck" id="ck" role="dialog" aria-label="Cookie notice"><p>We use cookies to remember that you accepted cookies. This is very important to us.</p><div><button class="btn" data-ck>Accept</button><button class="btn g" data-ck>Accept</button></div></div>
-<div id="toast" role="status"></div>
-
-<script>
-const $=id=>document.getElementById(id),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let atk=false,aI,aT;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3400)};
-document.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{$('ck').remove();toast('Saved. The answer was always "Accept".')});
-$('demo').onclick=()=>toast('Demo booked. Nobody will attend, including us.');
-
-/* scroll reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*90+'ms';io.observe(e)});
-
-/* cursor glow + dashboard tilt */
-addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')});
-const dash=$('dash');
-if(!rm&&matchMedia('(hover:hover)').matches){dash.parentElement.addEventListener('pointermove',e=>{const r=dash.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dash.style.transform=`rotateY(${x*5}deg) rotateX(${-y*4}deg)`});dash.parentElement.addEventListener('pointerleave',()=>dash.style.transform='')}
-
-/* starry sky + occasional shooting star */
-const sky=$('sky'),sx=sky.getContext('2d');let W,H,stars=[],shoot=null;
-function rs(){W=sky.width=innerWidth;H=sky.height=innerHeight;stars=Array.from({length:Math.min(140,W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6}))}
-rs();addEventListener('resize',rs);
-(function draw(t){sx.clearRect(0,0,W,H);stars.forEach(s=>{sx.globalAlpha=.25+.55*Math.abs(Math.sin(t/1800+s.p));sx.fillStyle='#fff';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()});
-if(!shoot&&Math.random()<.002)shoot={x:Math.random()*W*.8,y:Math.random()*H*.4,l:0};
-if(shoot){shoot.x+=9;shoot.y+=4;shoot.l++;sx.globalAlpha=1-shoot.l/40;sx.strokeStyle='#ffb454';sx.lineWidth=1.6;sx.beginPath();sx.moveTo(shoot.x,shoot.y);sx.lineTo(shoot.x-60,shoot.y-26);sx.stroke();if(shoot.l>40)shoot=null}
-if(!rm)requestAnimationFrame(draw)})(0);
-
-/* clock */
-const clk=()=>$('clk').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'})+' IST';clk();setInterval(clk,1000);
-
-/* flatline chart */
-const ec=$('ecg'),ex=ec.getContext('2d');let pts=[],blip=0;
-function ers(){ec.width=ec.clientWidth*devicePixelRatio;ec.height=ec.clientHeight*devicePixelRatio;pts=Array(Math.floor(ec.clientWidth/4)).fill(0)}
-ers();addEventListener('resize',ers);
-setInterval(()=>{let v=(Math.random()-.5)*(atk?1.9:.06);if(blip>0){v=[.5,.9,.3,-.4,0][5-blip];blip--}else if(Math.random()<.018){blip=5;$('cm').textContent='wait... was that a bird?';setTimeout(()=>$('cm').textContent='flat = good',2600)}
-pts.push(v);pts.shift();const w=ec.width,h=ec.height,d=devicePixelRatio;ex.clearRect(0,0,w,h);
-ex.strokeStyle='#262c70';ex.lineWidth=1;ex.beginPath();ex.moveTo(0,h/2);ex.lineTo(w,h/2);ex.stroke();
-const cc=atk?'#ff6b6b':'#7be0a4';ex.strokeStyle=cc;ex.lineWidth=2*d;ex.shadowColor=cc;ex.shadowBlur=10;ex.beginPath();pts.forEach((p,i)=>{const x=i*4*d,y=h/2-p*h*.42;i?ex.lineTo(x,y):ex.moveTo(x,y)});ex.stroke();ex.shadowBlur=0},60);
-
-/* log feed */
-const L=['Port scan detected. It was us.','Alert #4,021 closed by pressing Ctrl+W','Firewall rule added: "be nice"','Login from 127.0.0.1 (your own PC)','Analyst status: staring at ceiling','Patch scheduled for "someday"','Malware found: file named final_FINAL_v3.pdf','Phishing email blocked. Reply: "lol"','Backup verified (we think)','Coffee refill requested. ETA: soon','SIEM says "warning". We say "noted".'];
-const A=['ALERT: unknown device on network','ALERT: 4,096 failed logins','ALERT: data leaving the server','Notifying analyst... no answer','Calling analyst... voicemail','Escalating to: the office cat','Firewall: "I cannot even"','Attacker: "hello? anyone?"'];const lg=$('log');let li=0;const add=()=>{const d=document.createElement('div');d.innerHTML='<em>'+new Date().toLocaleTimeString('en-GB')+'</em>  '+(atk?A:L)[li++%(atk?A:L).length];lg.appendChild(d);while(lg.children.length>7)lg.firstChild.remove()};
-for(let i=0;i<4;i++)add();setInterval(add,2300);
-
-/* coffee drains, analyst naps */
-let c=60;setInterval(()=>{c+=Math.random()<.72?-1:4;c=Math.max(3,Math.min(95,c));$('cf').textContent=c+'%';$('cb').style.width=c+'%';$('cb').style.background=c<15?'var(--bad)':'var(--amber)'},1400);
-
-/* wake the analyst */
-let sn=0;const msgs=['Analyst says: "five more minutes."','Analyst is typing... then stopped.','Analyst is awake! (eyes still closed)','Analyst left a note: "back after lunch."','Analyst muted the alarm. Again.'];
-$('wake').onclick=()=>{sn++;$('wk').textContent='Times snoozed today: '+sn;const s=$('st');s.textContent='Awake?!';s.classList.remove('zz');s.style.color='var(--amber)';toast(msgs[(sn-1)%msgs.length]);setTimeout(()=>{s.textContent='Zzz...';s.classList.add('zz');s.style.color=''},2200)};
-
-/* attack simulation */
-$('atk').onclick=()=>{if(atk)return;atk=true;document.body.classList.add('attack');$('dt').innerHTML='⚠ UNDER ATTACK &nbsp;(analyst notified: asleep)';aI=setInterval(add,260);
-setTimeout(()=>toast('Alarm sent to analyst. Reply received: "zzz".'),900);
-aT=setTimeout(()=>{atk=false;clearInterval(aI);document.body.classList.remove('attack');$('dt').innerHTML='LIVE DASHBOARD &nbsp;(everything is fine, probably)';toast('Attack over. Threats blocked: still 0. Analyst slept through it.')},7000)};
-/* click the analyst */
-$('anb').onclick=()=>{const b=$('anb');b.classList.add('jolt');$('bub').style.opacity=1;setTimeout(()=>{b.classList.remove('jolt');$('bub').style.opacity=0},2200)};
-/* fake scan */
-function scan(){const o=$('ov'),r=$('rs'),p=$('pi');o.classList.add('on');r.innerHTML='';p.style.transition='none';p.style.width='0';$('mt').textContent='Scanning your network...';
-const out=['Checking firewall... found a sticky note','Checking passwords... "password123" x14','Checking Wi-Fi... named "FBI Van 3"','Checking Chrome... flagged as suspicious','Checking your mom\'s WhatsApp forwards... 4,000 threats'];
-requestAnimationFrame(()=>{p.style.transition='width 4.5s linear';p.style.width='100%'});
-out.forEach((t,i)=>setTimeout(()=>{const d=document.createElement('div');d.innerHTML=t;r.appendChild(d)},700+i*850));
-setTimeout(()=>{$('mt').textContent='Scan complete';const d=document.createElement('div');d.innerHTML='<b>Result: you are fine.</b> We have no idea. Fix cost: ₹0.';r.appendChild(d)},5200)}
-$('scan').onclick=scan;$('scan2').onclick=scan;$('cl').onclick=()=>$('ov').classList.remove('on');
-$('ov').onclick=e=>{if(e.target.id==='ov')$('ov').classList.remove('on')};
-</script>
+<div class="legal"><span>© 2026 SnoozeSOC — <b>a parody, not a real company.</b> No security service is provided, no data is collected, not affiliated with any real vendor. All people, incidents and reviews are made up.</span><span>Built by <a href="https://harshsec.in">Harsh R.</a></span></div>
+</div></footer>
+<script src="/app.js?v=952d9e8b"></script>
 </body>
 </html>
